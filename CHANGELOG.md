@@ -4,6 +4,44 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [8.0.9] - 2026-10-10 - Recovery is never blocked by the drawdown brake
+The high-drawdown brake (equity < 70 % of balance) now applies only to new main entries.
+Recovery and DCA layers can open during drawdown, so a losing basket is not left unhedged.
+
+## [8.0.8] - 2026-10-10 - Volume cap no longer locks one-sided baskets
+The total-volume cap does not block a recovery that reduces net exposure (one-sided or
+≥ 1.5× imbalanced baskets). Adding to the heavy side remains capped.
+
+## [8.0.7] - 2026-10-10 - Profit runner for opposite-direction recovery
+Opposite-direction recovery positions are no longer closed on spread-sized profits. Minimum
+exit = max(profile target, 3 × spread cost); then held with the trend and closed on a 25 %
+pull-back from peak (15 % when the candle turns against).
+
+## [8.0.6] - 2026-10-10 - Opposite-direction recovery
+When the direction vote is undecided, or all positions are on one side, the next recovery
+layer opens against the main position instead of waiting or stacking the same side.
+
+## [8.0.5] - 2026-10-10 - Balance-based symbol tiers
+BTCUSD, ETHUSD, XAUUSD always trade. USTEC opens new trades from $500. From $1,000 either
+GBPUSD or USOIL trades — selected automatically by the better 30-day account result.
+Existing positions are always managed.
+
+## [8.0.4] - 2026-10-10 - ADX brake removed from recovery
+Recovery layers are no longer blocked in low-ADX markets.
+
+## [8.0.3] - 2026-10-10 - Controlled recovery lot sequence
+All recovery mechanisms use one lot sequence: ×1.0, ×1.1, ×1.2 … capped at ×1.5
+(previously up to ×2.4). Removes uncontrolled lot growth.
+
+## [8.0.1 – 8.0.2] - 2026-10-09 - Gold targets
+XAUUSD: main target $15, FIFO net target $10, recovery trigger −$12.
+
+## [8.0.0] - 2026-10-09 - New baseline on the v7.9.38 core
+The v8 line restarts from the v7.9.38 engine. All further changes are made from
+live-account observation only.
+
+---
+
 ## [BTFX-3.9] - 2026-09-24 - BAL VE SPM UST USTE ACMAZ
 
 SPM açıldıktan sonraki 60 sn içinde denge (BAL) pozisyonu açılmaz. Canlı: XAU'da SPM1
