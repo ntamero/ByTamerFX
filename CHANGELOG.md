@@ -4,6 +4,43 @@ All notable changes to this project are documented in this file.
 
 ---
 
+# BytamerFX V1 line (November 2026 →)
+
+V1 is a new engine written from the owner's trading rules in November 2026. Each change below
+was measured on live and demo account logs before it was released.
+
+## [V1 1.5.0.1] - 2026-12-05 - Zigzag recovery
+When a losing trade is against the H4 trend and price has moved 2× M30 ATR against it, a leg opens
+in the H4 direction. A leg closes only after a 0.5 ATR profit peak and a 1 ATR give-back, never at a
+loss; a new leg can open after each further 0.5 ATR adverse move. Legs pay into the symbol vault.
+
+## [V1 1.5.0.0] - 2026-12-04 - Gold and silver main-trade target
+XAUUSD and XAGUSD main trades target $12.50 per 0.02 lot: no peak/band exit before the target,
+closed at the target on a pull-back after it.
+
+## [V1 1.4.9.x] - 2026-12-02 → 12-04 - News mode, own-symbol FIFO, tier changes
+- News mode: no new trades from 30 min before to 30 min after high-impact events; profitable trades
+  closed and small losers (≤ $20) settled from the vault at the start of the window. Event list per
+  symbol from 14 months of measured reactions.
+- FIFO pays only from the same symbol's vault (shared vault removed); FIFO minimum $200 from $1,000.
+- Tier 3 ($500–1,000) lot multiplier ×1.2; ETHUSD lot 0.65× (adverse moves 1.4–1.6× BTC).
+- Trend add: one same-lot trade beside an H4-direction trade that is $25 in loss when the SAR turns back.
+- Momentum jumps on XAUUSD/XAGUSD need M30 confirmation.
+
+## [V1 1.4.7.x] - 2026-11-30 → 12-01 - H4 trend gate and symbol tiers
+- H4 trend gate (last closed H4 candle vs 50 EMA); recovery layers exempt only with strong M15 and M30 agreement.
+- Three-timeframe gate (M5/M15/M30 opposite dominance), entries in the H4 direction exempt.
+- Peak give-back 20 % after a $15 peak; partial FIFO when the vault covers part of a loss.
+- Symbol tiers: BTC always, XAU from $100, XAG from $300 (pause below $285), ETH from $1,000.
+
+## [V1 1.4.3 – 1.4.6] - 2026-11-15 → 11-17
+Three-timeframe entries, four entry types, peak protection, same-lot recovery layers (max 5),
+FIFO-only loss closing with tiered minimums, ×1.5 lot step tied to equity.
+
+---
+
+# Earlier generations (v8 and before)
+
 ## [8.0.9] - 2026-10-10 - Recovery is never blocked by the drawdown brake
 The high-drawdown brake (equity < 70 % of balance) now applies only to new main entries.
 Recovery and DCA layers can open during drawdown, so a losing basket is not left unhedged.
