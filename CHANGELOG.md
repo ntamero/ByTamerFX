@@ -9,6 +9,10 @@ All notable changes to this project are documented in this file.
 V1 is a new engine written from the owner's trading rules in November 2026. Each change below
 was measured on live and demo account logs before it was released.
 
+## [V2.0.3] - 2026-12-14 - USTEC from $1,000
+USTEC (Nasdaq 100) opens new trades from a $1,000 balance (pauses below $950); XAGUSD and ETHUSD
+stay at $1,500. Lot multipliers unchanged.
+
 ## [V2.0.2] - 2026-12-14 - Symbol tiers rebalanced
 - Up to $1,000 the EA trades the three most independent symbols: BTCUSD and XAUUSD from $100,
   GBPUSD from $500 (pauses below $475).
