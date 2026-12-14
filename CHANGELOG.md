@@ -4,10 +4,34 @@ All notable changes to this project are documented in this file.
 
 ---
 
-# BytamerFX V1 line (November 2026 →)
+# BytamerFX V1 → V2 line (November 2026 →)
 
 V1 is a new engine written from the owner's trading rules in November 2026. Each change below
 was measured on live and demo account logs before it was released.
+
+## [V2.0.0] - 2026-12-14 - License system, GBPUSD and USTEC
+- **License:** issued only at bytamer.com and bound to one MT5 account; the EA verifies it every
+  5 minutes. Without a valid license no new trade opens while open trades keep being managed; if the
+  server cannot be reached the EA keeps working for up to 24 hours. License number (masked), start
+  and end dates at the bottom right of the chart; orange warning 3 days before expiry, red when expired.
+- **New symbols:** GBPUSD and USTEC (Nasdaq 100), only from a $1,000 balance. Lots match the other
+  symbols by daily ATR in dollars. USTEC uses only opportunity, momentum and recovery entries. Both
+  follow the D1 trend gate; M30 confirmation is not used on them (measured to cut good trades).
+- **Spread limit:** new trades need a spread no wider than the broker's normal spread (3-day M1
+  median, refreshed hourly) + 15 %.
+- XAUUSD opportunity entries against the daily trend switched off (measured net loss).
+- Pro Terminal 4.0.0 and Android 3.0.0: license required (checked on the server every 5 minutes),
+  license badge, 3-day warning and tamper lock with a warning in the user's own language.
+
+## [V1 1.5.1.x] - 2026-12-09 → 12-13 - M30 confirmation and equity tier
+- Main, follow and momentum entries on BTCUSD, ETHUSD and XAUUSD need M30 in the trade direction.
+- On BTCUSD and XAUUSD, opportunity/momentum/follow entries may pass the H4 and D1 gates while M30
+  runs in the trade direction (no zigzag leg for them).
+- Lot multiplier ×2.0 from $2,000 equity (back to ×1.5 below $1,900); trend add switched off.
+
+## [V1 1.5.0.3 – 1.5.0.9] - 2026-12-06 → 12-09 - Daily trend gate
+- D1 trend gate on BTCUSD, ETHUSD and XAUUSD (recovery layers that pass the H4 exemption are exempt).
+- XAGUSD: band opportunity entries off; entries only on an M30 pull-back.
 
 ## [V1 1.5.0.1] - 2026-12-05 - Zigzag recovery
 When a losing trade is against the H4 trend and price has moved 2× M30 ATR against it, a leg opens

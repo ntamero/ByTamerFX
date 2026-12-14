@@ -2,7 +2,7 @@
   <img src="screenshots/bytamerfx-logo.png" width="110" alt="BytamerFX logo">
 </p>
 
-<h1 align="center">BYTAMERFX <sup>V1</sup></h1>
+<h1 align="center">BYTAMERFX <sup>V2.0.0</sup></h1>
 
 <p align="center">
   <b>MetaTrader 5 Expert Advisor · Desktop Pro Terminal · Android App</b><br>
@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://bytamer.com/forex"><img alt="EA" src="https://img.shields.io/badge/MT5%20EA-V1%20v1.5.0.1-f7b955?style=for-the-badge&logo=metafilter"></a>
-  <a href="https://bytamer.com/download/bytamerfx-terminal-setup.exe"><img alt="Windows" src="https://img.shields.io/badge/Pro%20Terminal-v3.1.4-e8590c?style=for-the-badge&logo=windows"></a>
-  <a href="https://bytamer.com/download/bytamerfx.apk"><img alt="Android" src="https://img.shields.io/badge/Android%20App-v2.2.1-3ddc84?style=for-the-badge&logo=android"></a>
+  <a href="https://bytamer.com/forex"><img alt="EA" src="https://img.shields.io/badge/MT5%20EA-V2.0.0-f7b955?style=for-the-badge&logo=metafilter"></a>
+  <a href="https://bytamer.com/download/bytamerfx-terminal-setup.exe"><img alt="Windows" src="https://img.shields.io/badge/Pro%20Terminal-v4.0.0-e8590c?style=for-the-badge&logo=windows"></a>
+  <a href="https://bytamer.com/download/bytamerfx.apk"><img alt="Android" src="https://img.shields.io/badge/Android%20App-v3.0.0-3ddc84?style=for-the-badge&logo=android"></a>
   <a href="https://bytamer.com/forex"><img alt="Web" src="https://img.shields.io/badge/Web-bytamer.com%2Fforex-0d1424?style=for-the-badge&logo=googlechrome"></a>
 </p>
 
@@ -34,16 +34,16 @@ with capital you can afford to lose. Nothing in this repository is investment ad
 
 ## What it is
 
-BytamerFX V1 is a MetaTrader 5 Expert Advisor that trades with the H4 trend, scores the market on
+BytamerFX is a MetaTrader 5 Expert Advisor that trades with the H4 trend, scores the market on
 M15 and confirms with M5 and M30. Winning trades are locked in near their peak; losing trades are
 never sold at a loss with a stop-loss. A Windows Pro Terminal and an Android app show the same
 account live.
 
 | Component | Current version | Download |
 |---|---|---|
-| MT5 Expert Advisor | **V1 v1.5.0.1** | licensed — [bytamer.com/forex](https://bytamer.com/forex) |
-| Desktop Pro Terminal (Windows) | **v3.1.4** | [bytamerfx-terminal-setup.exe](https://bytamer.com/download/bytamerfx-terminal-setup.exe) |
-| Android App | **v2.2.1** | [bytamerfx.apk](https://bytamer.com/download/bytamerfx.apk) |
+| MT5 Expert Advisor | **V2.0.0** | licensed — [bytamer.com/forex](https://bytamer.com/forex) |
+| Desktop Pro Terminal (Windows) | **v4.0.0** | [bytamerfx-terminal-setup.exe](https://bytamer.com/download/bytamerfx-terminal-setup.exe) |
+| Android App | **v3.0.0** | [bytamerfx.apk](https://bytamer.com/download/bytamerfx.apk) |
 
 <p align="center">
   <img src="screenshots/v143-komuta.jpg" alt="BytamerFX Pro Terminal command screen" width="100%"><br>
@@ -52,13 +52,15 @@ account live.
 
 ---
 
-## The Expert Advisor — V1 v1.5.0.1
+## The Expert Advisor — V2.0.0
 
 Every rule was added after it was measured on live and demo account logs — nothing is tuned on a backtest.
 
 ### Signal and gates
 - **Score:** EMA, MACD, ADX with ±DI, RSI, Stochastic, Bollinger Bands and ATR on M15. A main trade needs 55/100 or more, M5 pointing the same way and M30 not against it.
 - **H4 trend gate:** when the last closed H4 candle is on the other side of its 50 EMA, no trade of any kind opens against it.
+- **D1 trend gate:** on BTCUSD, ETHUSD, XAUUSD, GBPUSD and USTEC nothing opens against the last closed daily candle's side of its 50 EMA.
+- **M30 trend confirmation:** main, follow and momentum entries on BTCUSD, ETHUSD and XAUUSD open only while M30 runs in the trade direction.
 - **Three-timeframe gate:** nothing opens while M15, M30 or M5 clearly points the other way (pull-back entries in the H4 direction are exempt). No trade against a strong M30 trend.
 - **Entry types:** main · strong-trend continuation · opportunity (band touch, Parabolic SAR turn) · momentum jump (M5 body ≥ 2× ATR; on gold and silver with M30 confirmation) · trend add (one same-lot trade beside an H4-direction trade that is $25 in loss, when the SAR turns back its way).
 - **News mode:** for high-impact events that measurably moved each symbol over 14 months (Fed decisions, CPI, payrolls and PPI for all symbols; GDP, PCE, PMI and similar only where they moved it), profitable trades are closed 30 minutes before, trades down to a $20 loss are settled from the symbol's vault, and no new trade opens from 30 minutes before to 30 minutes after.
@@ -76,14 +78,16 @@ Every rule was added after it was measured on live and demo account logs — not
 | below $100 | ×0.15 | $7.50 | BTCUSD |
 | $100 – $500 | ×1.0 | $50 | BTCUSD, XAUUSD; XAGUSD from $300 |
 | $500 – $1,000 | ×1.2 | $75 | BTCUSD, XAUUSD, XAGUSD |
-| $1,000 + | ×1.5 (while equity ≥ $1,000) | $200 | + ETHUSD (0.65× lot) |
+| $1,000 + | ×1.5 (while equity ≥ $1,000); ×2.0 from $2,000 equity | $200 | + ETHUSD (0.65× lot), GBPUSD, USTEC (Nasdaq 100) |
 
 The base lot is automatic: each symbol's daily ATR in dollars is matched to 0.02 lot of XAUUSD.
-Existing positions are always managed, whatever the balance.
+Existing positions are always managed, whatever the balance. On USTEC only opportunity, momentum and recovery entries are used.
+New trades need a spread no wider than the broker's normal spread (3-day median) + 15 %.
 
 ### Built-in rules
 - No stop-loss, no close-all, no lot doubling.
-- License bound to one MT5 account, activated after manual approval.
+- **License:** issued only at bytamer.com, bound to one MT5 account and verified every 5 minutes. Without a valid license no new trade opens (open trades are still managed until they close); if the server cannot be reached the EA keeps working for up to 24 hours.
+- License number (masked), start and end dates are shown at the bottom right of the chart; 3 days before expiry the panel turns orange with a renewal warning.
 
 ---
 
@@ -100,7 +104,9 @@ A high win rate by number of trades is only half the picture, so both are shown.
 
 ---
 
-## 🖥 Desktop Pro Terminal (Windows) — v3.1.4
+## 🖥 Desktop Pro Terminal (Windows) — v4.0.0
+
+- **Opens only with an active license**; license number, start and end dates at the bottom right, orange warning 3 days before expiry, checked every 5 minutes
 
 - Command screen: equity and balance curve, today since midnight, peak and deepest drawdown, success rings by trades and by money
 - **WR page:** win rate by trades and by money, break-even win rate, average win vs average loss, profit factor, cumulative lines, day-by-day table
@@ -113,7 +119,7 @@ A high win rate by number of trades is only half the picture, so both are shown.
   <img src="screenshots/v143-radar.jpg" alt="Pro Terminal signal radar" width="49%">
 </p>
 
-## 📱 Android App — v2.2.1
+## 📱 Android App — v3.0.0
 
 <img src="screenshots/v143-android.jpg" width="220" align="right" style="margin-left:16px" alt="BytamerFX Android app" />
 
@@ -122,6 +128,7 @@ A high win rate by number of trades is only half the picture, so both are shown.
 - Open trades with their role (main, recovery, trend add, zigzag), closed-trade feed, analysis and signals
 - Market watch, charts, news and calendar
 - Biometric login and in-app updates
+- **Opens only with an active license**; license badge at the bottom right, orange warning 3 days before expiry
 
 <br clear="right" />
 
@@ -132,7 +139,9 @@ A high win rate by number of trades is only half the picture, so both are shown.
 - **Sealed desktop app.** The Pro Terminal loads only from its own integrity-checked package; Node mode, inspector and `NODE_OPTIONS` switches are disabled.
 - **Server-side permanent block on tampering.** When the terminal or the Android app detects tampering (modified package, debug build, developer tools), the installation **and** the logged-in account are blocked on the server; every authenticated endpoint refuses the client, so reinstalling does not help.
 - **Local data wipe and lock.** A blocked client deletes its local session, cache and stored data and shows a permanent lock screen.
-- **Owner alert.** Each event is reported to the owner in real time.
+- **Warning in the user's own language.** The locked app shows, in 13 languages, that the IP address, IP-based location and device details were recorded and sent to the owner, and that legal action will follow ([License Agreement](https://bytamer.com/terms)).
+- **License enforced on the server.** Accounts without an active license get no data, so old or copied app versions do not work either.
+- **Owner alert.** Each event — tampering or unlicensed use — is reported to the owner in real time.
 - **Private by design.** Users see only the MT5 accounts linked to them; public pages show market prices only.
 
 ---
@@ -140,6 +149,6 @@ A high win rate by number of trades is only half the picture, so both are shown.
 ## Licensing and support
 
 The EA, the terminal and the app are proprietary. Licenses, access and support:
-**[bytamer.com/forex](https://bytamer.com/forex)** · **[www.bytamer.com](https://www.bytamer.com)**
+**[bytamer.com/forex](https://bytamer.com/forex)** · **[License Agreement](https://bytamer.com/terms)** · **[www.bytamer.com](https://www.bytamer.com)**
 
 <p align="center"><sub>© 2026 By T@MER — BytamerFX. All rights reserved.</sub></p>
