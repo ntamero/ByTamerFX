@@ -9,6 +9,13 @@ All notable changes to this project are documented in this file.
 V1 is a new engine written from the owner's trading rules in November 2026. Each change below
 was measured on live and demo account logs before it was released.
 
+## [V2.0.2] - 2026-12-14 - Symbol tiers rebalanced
+- Up to $1,000 the EA trades the three most independent symbols: BTCUSD and XAUUSD from $100,
+  GBPUSD from $500 (pauses below $475).
+- XAGUSD, ETHUSD and USTEC open new trades only from a $1,500 balance (pause below $1,425): they
+  move closely with XAUUSD (0.89), BTCUSD (0.90) and crypto (0.55), so on a small account they added
+  same-direction risk rather than new opportunities. Lot multipliers are unchanged.
+
 ## [V2.0.0] - 2026-12-14 - License system, GBPUSD and USTEC
 - **License:** issued only at bytamer.com and bound to one MT5 account; the EA verifies it every
   5 minutes. Without a valid license no new trade opens while open trades keep being managed; if the
