@@ -2,7 +2,7 @@
   <img src="screenshots/bytamerfx-logo.png" width="110" alt="BytamerFX logo">
 </p>
 
-<h1 align="center">BYTAMERFX <sup>V2.0.3</sup></h1>
+<h1 align="center">BYTAMERFX <sup>V2.0.4</sup></h1>
 
 <p align="center">
   <b>MetaTrader 5 Expert Advisor · Desktop Pro Terminal · Android App</b><br>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://bytamer.com/forex"><img alt="EA" src="https://img.shields.io/badge/MT5%20EA-V2.0.3-f7b955?style=for-the-badge&logo=metafilter"></a>
+  <a href="https://bytamer.com/forex"><img alt="EA" src="https://img.shields.io/badge/MT5%20EA-V2.0.4-f7b955?style=for-the-badge&logo=metafilter"></a>
   <a href="https://bytamer.com/download/bytamerfx-terminal-setup.exe"><img alt="Windows" src="https://img.shields.io/badge/Pro%20Terminal-v4.0.0-e8590c?style=for-the-badge&logo=windows"></a>
   <a href="https://bytamer.com/download/bytamerfx.apk"><img alt="Android" src="https://img.shields.io/badge/Android%20App-v3.0.0-3ddc84?style=for-the-badge&logo=android"></a>
   <a href="https://bytamer.com/forex"><img alt="Web" src="https://img.shields.io/badge/Web-bytamer.com%2Fforex-0d1424?style=for-the-badge&logo=googlechrome"></a>
@@ -41,7 +41,7 @@ account live.
 
 | Component | Current version | Download |
 |---|---|---|
-| MT5 Expert Advisor | **V2.0.3** | licensed — [bytamer.com/forex](https://bytamer.com/forex) |
+| MT5 Expert Advisor | **V2.0.4** | licensed — [bytamer.com/forex](https://bytamer.com/forex) |
 | Desktop Pro Terminal (Windows) | **v4.0.0** | [bytamerfx-terminal-setup.exe](https://bytamer.com/download/bytamerfx-terminal-setup.exe) |
 | Android App | **v3.0.0** | [bytamerfx.apk](https://bytamer.com/download/bytamerfx.apk) |
 
@@ -52,7 +52,7 @@ account live.
 
 ---
 
-## The Expert Advisor — V2.0.3
+## The Expert Advisor — V2.0.4
 
 Every rule was added after it was measured on live and demo account logs — nothing is tuned on a backtest.
 
@@ -77,7 +77,7 @@ Every rule was added after it was measured on live and demo account logs — not
 |---|---|---|---|
 | below $100 | ×0.15 | $7.50 | BTCUSD |
 | $100 – $500 | ×1.0 | $50 | BTCUSD, XAUUSD |
-| $500 – $1,000 | ×1.2 | $75 | BTCUSD, XAUUSD, GBPUSD |
+| $500 – $1,000 | ×1.2 | $75 ($125 for GBPUSD) | BTCUSD, XAUUSD, GBPUSD |
 | $1,000 + | ×1.5 (while equity ≥ $1,000); ×2.0 from $2,000 equity | $200 | BTCUSD, XAUUSD, GBPUSD, USTEC (Nasdaq 100); from $1,500 + XAGUSD, ETHUSD (0.65× lot) |
 
 The base lot is automatic: each symbol's daily ATR in dollars is matched to 0.02 lot of XAUUSD.

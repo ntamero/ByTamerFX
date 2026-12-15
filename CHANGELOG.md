@@ -9,6 +9,12 @@ All notable changes to this project are documented in this file.
 V1 is a new engine written from the owner's trading rules in November 2026. Each change below
 was measured on live and demo account logs before it was released.
 
+## [V2.0.4] - 2026-12-15 - GBPUSD FIFO minimum $125 ($500 – $1,000)
+In the $500 – $1,000 balance tier the FIFO minimum loss for GBPUSD is $125; BTCUSD and XAUUSD stay
+at $75, and the other tiers are unchanged. Measured on live and demo logs: GBPUSD pullbacks in the
+trend direction went at most about $82 against a trade and then recovered, so a $75 limit closed them
+near the bottom; BTCUSD and XAUUSD kept moving after the same cut, so their limit stays.
+
 ## [V2.0.3] - 2026-12-14 - USTEC from $1,000
 USTEC (Nasdaq 100) opens new trades from a $1,000 balance (pauses below $950); XAGUSD and ETHUSD
 stay at $1,500. Lot multipliers unchanged.
