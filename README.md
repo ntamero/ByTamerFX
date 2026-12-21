@@ -2,7 +2,7 @@
   <img src="screenshots/bytamerfx-logo.png" width="110" alt="BytamerFX logo">
 </p>
 
-<h1 align="center">BYTAMERFX <sup>V2.0.4</sup></h1>
+<h1 align="center">BYTAMERFX <sup>V2.1.4</sup></h1>
 
 <p align="center">
   <b>MetaTrader 5 Expert Advisor · Desktop Pro Terminal · Android App</b><br>
@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://bytamer.com/forex"><img alt="EA" src="https://img.shields.io/badge/MT5%20EA-V2.0.4-f7b955?style=for-the-badge&logo=metafilter"></a>
+  <a href="https://bytamer.com/forex"><img alt="EA" src="https://img.shields.io/badge/MT5%20EA-V2.1.4-f7b955?style=for-the-badge&logo=metafilter"></a>
   <a href="https://bytamer.com/download/bytamerfx-terminal-setup.exe"><img alt="Windows" src="https://img.shields.io/badge/Pro%20Terminal-v4.0.0-e8590c?style=for-the-badge&logo=windows"></a>
-  <a href="https://bytamer.com/download/bytamerfx.apk"><img alt="Android" src="https://img.shields.io/badge/Android%20App-v3.0.0-3ddc84?style=for-the-badge&logo=android"></a>
+  <a href="https://bytamer.com/download/bytamerfx.apk"><img alt="Android" src="https://img.shields.io/badge/Android%20App-v3.0.1-3ddc84?style=for-the-badge&logo=android"></a>
   <a href="https://bytamer.com/forex"><img alt="Web" src="https://img.shields.io/badge/Web-bytamer.com%2Fforex-0d1424?style=for-the-badge&logo=googlechrome"></a>
 </p>
 
@@ -41,9 +41,9 @@ account live.
 
 | Component | Current version | Download |
 |---|---|---|
-| MT5 Expert Advisor | **V2.0.4** | licensed — [bytamer.com/forex](https://bytamer.com/forex) |
+| MT5 Expert Advisor | **V2.1.4** | licensed — [bytamer.com/forex](https://bytamer.com/forex) |
 | Desktop Pro Terminal (Windows) | **v4.0.0** | [bytamerfx-terminal-setup.exe](https://bytamer.com/download/bytamerfx-terminal-setup.exe) |
-| Android App | **v3.0.0** | [bytamerfx.apk](https://bytamer.com/download/bytamerfx.apk) |
+| Android App | **v3.0.1** | [bytamerfx.apk](https://bytamer.com/download/bytamerfx.apk) |
 
 <p align="center">
   <img src="screenshots/v143-komuta.jpg" alt="BytamerFX Pro Terminal command screen" width="100%"><br>
@@ -52,25 +52,26 @@ account live.
 
 ---
 
-## The Expert Advisor — V2.0.4
+## The Expert Advisor — V2.1.4
 
 Every rule was added after it was measured on live and demo account logs — nothing is tuned on a backtest.
 
 ### Signal and gates
 - **Score:** EMA, MACD, ADX with ±DI, RSI, Stochastic, Bollinger Bands and ATR on M15. A main trade needs 55/100 or more, M5 pointing the same way and M30 not against it.
-- **H4 trend gate:** when the last closed H4 candle is on the other side of its 50 EMA, no trade of any kind opens against it.
-- **D1 trend gate:** on BTCUSD, ETHUSD, XAUUSD, GBPUSD and USTEC nothing opens against the last closed daily candle's side of its 50 EMA.
-- **M30 trend confirmation:** main, follow and momentum entries on BTCUSD, ETHUSD and XAUUSD open only while M30 runs in the trade direction.
+- **H4 trend gate:** when the last closed H4 candle is on the other side of its 50 EMA, no trade of any kind opens against it. On BTCUSD and USTEC the gate steps aside only while the H4 close is within 0.4 H4-ATR of the EMA (no trend set yet); on XAUUSD there is no exception.
+- **D1 trend gate:** on BTCUSD, XAUUSD, GBPUSD and USTEC nothing opens against the last closed daily candle's side of its 50 EMA; recovery-reversal trades never open against it.
+- **M30 trend confirmation:** main, follow and momentum entries on BTCUSD, XAUUSD and USTEC open only while M30 runs in the trade direction.
+- **Late-entry gates:** on BTCUSD and XAUUSD a main or follow trade does not open when price has already moved 1.5 M30 ATRs in the trade direction within two hours and RSI is stretched (65+) or price is at the very end of its 12-hour range. GBPUSD main trades wait for a pull-back when H4 is 4 ATRs or more from its 50 EMA and price is in the outer 10 % of its 12-hour range (XAUUSD from 2 ATRs; XAUUSD momentum jumps at the range edge are skipped). On GBPUSD no follow trade opens while another GBPUSD trade in the same direction is in loss.
 - **Three-timeframe gate:** nothing opens while M15, M30 or M5 clearly points the other way (pull-back entries in the H4 direction are exempt). No trade against a strong M30 trend.
 - **Entry types:** main · strong-trend continuation · opportunity (band touch, Parabolic SAR turn) · momentum jump (M5 body ≥ 2× ATR; on gold and silver with M30 confirmation) · trend add (one same-lot trade beside an H4-direction trade that is $25 in loss, when the SAR turns back its way).
-- **News mode:** for high-impact events that measurably moved each symbol over 14 months (Fed decisions, CPI, payrolls and PPI for all symbols; GDP, PCE, PMI and similar only where they moved it), profitable trades are closed 30 minutes before, trades down to a $20 loss are settled from the symbol's vault, and no new trade opens from 30 minutes before to 30 minutes after.
+- **News mode:** for high-impact events that measurably moved each symbol over 14 months (Fed decisions, CPI, payrolls and PPI for all symbols; GDP, PCE, PMI and similar only where they moved it), profitable trades are closed 30 minutes before, trades down to a $20 loss are settled from the symbol's vault, and no new trade opens from 30 minutes before to 30 minutes after. On GBPUSD every high-impact USD and GBP event counts.
 
 ### Exits and recovery
 - **Peak protection:** closable from $5 profit (≥ 3× spread); after a $15+ peak it closes when 20 % is given back, and always after a one- to two-ATR pull-back.
 - **Gold and silver main trades:** fixed target of $12.50 per 0.02 lot — not closed before it, closed at the target on a pull-back after it.
 - **Recovery layers (SPM):** up to five, same lot as the main trade, never doubled, only on full confirmation.
-- **Zigzag recovery:** when a losing trade is against the H4 trend and price has moved two M30 ATRs against it, a leg opens in the H4 direction. A leg closes only after showing half an ATR of profit and giving one ATR back — never at a loss — and its profit goes to the vault that pays the loser's FIFO.
-- **FIFO only:** only the oldest trade can be closed in loss, and only when profit already banked on the **same symbol** covers it; if the vault covers part of it, that part of the lot is closed. One FIFO per symbol per candle, none in the first hour after a market opens.
+- **Zigzag recovery:** when a losing trade is against the H4 trend and price has moved two M30 ATRs against it, a leg opens in the H4 direction. A leg closes only after showing half an ATR of profit and giving one ATR back — never at a loss — and its profit goes to the vault that pays the loser's FIFO. On GBPUSD a leg can also open when the losing trade follows the H4 trend, but only with M30 confirmation (last M30 close on the leg's side of a sloping 20 EMA). ETHUSD opens no new legs.
+- **FIFO only:** only the oldest trade can be closed in loss, and only when profit already banked on the **same symbol** covers it; if the vault covers part of it, that part of the lot is closed (never less than the broker's minimum lot). One FIFO per symbol per candle, none in the first hour after a market opens.
 
 ### Symbols and balance tiers
 | Balance | Lot multiplier | FIFO minimum | Symbols that open new trades |
@@ -78,10 +79,11 @@ Every rule was added after it was measured on live and demo account logs — not
 | below $100 | ×0.15 | $7.50 | BTCUSD |
 | $100 – $500 | ×1.0 | $50 | BTCUSD, XAUUSD |
 | $500 – $1,000 | ×1.2 | $75 ($125 for GBPUSD) | BTCUSD, XAUUSD, GBPUSD |
-| $1,000 + | ×1.5 (while equity ≥ $1,000); ×2.0 from $2,000 equity | $200 | BTCUSD, XAUUSD, GBPUSD, USTEC (Nasdaq 100); from $1,500 + XAGUSD, ETHUSD (0.65× lot) |
+| $1,000 + | ×1.5 (while equity ≥ $1,000); ×2.0 from $2,000 equity | $200 | BTCUSD, XAUUSD, GBPUSD, USTEC (Nasdaq 100); from $1,500 + XAGUSD |
 
 The base lot is automatic: each symbol's daily ATR in dollars is matched to 0.02 lot of XAUUSD.
-GBPUSD pauses again only below $475, USTEC only below $950, and XAGUSD and ETHUSD only below $1,425, so no symbol switches on and off around its threshold.
+GBPUSD pauses again only below $475, USTEC only below $950 and XAGUSD only below $1,425, so no symbol switches on and off around its threshold.
+ETHUSD opens no new trades at any balance since V2.0.8; an open ETHUSD position is still managed to the end.
 Existing positions are always managed, whatever the balance. On USTEC only opportunity, momentum and recovery entries are used.
 New trades need a spread no wider than the broker's normal spread (3-day median) + 15 %.
 
@@ -120,7 +122,7 @@ A high win rate by number of trades is only half the picture, so both are shown.
   <img src="screenshots/v143-radar.jpg" alt="Pro Terminal signal radar" width="49%">
 </p>
 
-## 📱 Android App — v3.0.0
+## 📱 Android App — v3.0.1
 
 <img src="screenshots/v143-android.jpg" width="220" align="right" style="margin-left:16px" alt="BytamerFX Android app" />
 

@@ -9,6 +9,56 @@ All notable changes to this project are documented in this file.
 V1 is a new engine written from the owner's trading rules in November 2026. Each change below
 was measured on live and demo account logs before it was released.
 
+## [V2.1.4] - 2026-12-21 - Late-entry gate (BTCUSD, XAUUSD); no gold entries against H4
+- **Late-entry gate:** on BTCUSD and XAUUSD a main or trend-continuation trade no longer opens when
+  price has already moved 1.5 M30 ATRs in the trade direction within the last two hours **and**
+  RSI(14, M5) is 65 or more in the trade direction or price is in the outer 5 % of its 12-hour range.
+  Measured 17 – 20 Dec on live and demo logs: these late entries were net negative on both symbols,
+  while the other entries were positive.
+- **XAUUSD follows H4 without exception:** the near-EMA and M30 exceptions of the H4 gate now apply to
+  BTCUSD (near-EMA also USTEC) only. Recovery layers keep their M15 + M30 confirmation rule. Measured:
+  gold entries against H4 were net negative, BTCUSD's were positive, so BTCUSD keeps its exceptions.
+- Android app 3.0.1: an unused section was removed. Lots, tiers, FIFO and vaults are unchanged.
+
+## [V2.1.3] - 2026-12-21 - Recovery-reversal trades follow the daily trend
+Reversal trades that the EA opens when a recovering position turns against it again no longer open
+against the D1 trend. Measured on the demo account: such trades with the daily trend were net
+positive, against it net negative (mostly BTCUSD).
+
+## [V2.1.2] - 2026-12-18 - Gold stretch gates
+- XAUUSD main trades wait for a pull-back when the H4 close is 2 H4-ATRs or more from its 50 EMA and
+  price is in the outer 10 % of its 12-hour range.
+- XAUUSD momentum-jump entries in the outer 10 % of the 12-hour range are skipped.
+Measured 14 – 18 Dec: entries at the 12-hour extreme were the main source of FIFO losses.
+
+## [V2.1.1] - 2026-12-18 - GBPUSD stretch gate, USTEC M30 confirmation
+- GBPUSD main trades wait for a pull-back when the H4 close is 4 H4-ATRs or more from its 50 EMA and
+  price is in the outer 10 % of its 12-hour range.
+- USTEC main, follow and momentum entries need M30 to run in the trade direction (as BTCUSD and XAUUSD).
+- Every opened trade logs its position in the 12-hour range and its H4 distance, so each gate can be
+  measured before it is changed.
+
+## [V2.1.0] - 2026-12-17 - H4 near-EMA exception; no ETHUSD zigzag
+- While the H4 close is within 0.4 H4-ATR of its 50 EMA (no trend set yet) the H4 gate does not block
+  entries on BTCUSD, XAUUSD and USTEC (XAUUSD removed again in V2.1.4).
+- ETHUSD opens no new zigzag legs.
+
+## [V2.0.9] - 2026-12-17 - GBPUSD news mode; partial FIFO fix
+- On GBPUSD every high-impact USD and GBP event switches news mode on.
+- Partial FIFO never tries to close less than the broker's minimum lot (fixes a rejected-order loop).
+
+## [V2.0.8] - 2026-12-16 - ETHUSD paused
+ETHUSD opens no new trades at any balance; open ETHUSD positions are still managed to the end.
+
+## [V2.0.7] - 2026-12-16 - GBPUSD M30-confirmed zigzag
+On GBPUSD a zigzag leg can also open when the losing trade follows the H4 trend, but only if the last
+closed M30 candle is on the leg's side of its 20 EMA and the EMA slopes that way. The leg exits after
+a one-ATR pull-back from its peak.
+
+## [V2.0.5] - 2026-12-15 - GBPUSD follow-trade limit
+On GBPUSD no trend-continuation trade opens while another GBPUSD trade in the same direction is in
+loss (they were opening right next to existing recovery layers).
+
 ## [V2.0.4] - 2026-12-15 - GBPUSD FIFO minimum $125 ($500 – $1,000)
 In the $500 – $1,000 balance tier the FIFO minimum loss for GBPUSD is $125; BTCUSD and XAUUSD stay
 at $75, and the other tiers are unchanged. Measured on live and demo logs: GBPUSD pullbacks in the
