@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://bytamer.com/forex"><img alt="EA" src="https://img.shields.io/badge/MT5%20EA-V2.1.4-f7b955?style=for-the-badge&logo=metafilter"></a>
-  <a href="https://bytamer.com/download/bytamerfx-terminal-setup.exe"><img alt="Windows" src="https://img.shields.io/badge/Pro%20Terminal-v4.1.0-e8590c?style=for-the-badge&logo=windows"></a>
+  <a href="https://bytamer.com/download/bytamerfx-terminal-setup.exe"><img alt="Windows" src="https://img.shields.io/badge/Pro%20Terminal-v4.2.0-e8590c?style=for-the-badge&logo=windows"></a>
   <a href="https://bytamer.com/download/bytamerfx.apk"><img alt="Android" src="https://img.shields.io/badge/Android%20App-v3.0.1-3ddc84?style=for-the-badge&logo=android"></a>
   <a href="https://bytamer.com/forex"><img alt="Web" src="https://img.shields.io/badge/Web-bytamer.com%2Fforex-0d1424?style=for-the-badge&logo=googlechrome"></a>
 </p>
@@ -42,7 +42,7 @@ account live.
 | Component | Current version | Download |
 |---|---|---|
 | MT5 Expert Advisor | **V2.1.4** | licensed — [bytamer.com/forex](https://bytamer.com/forex) |
-| Desktop Pro Terminal (Windows) | **v4.1.0** | [bytamerfx-terminal-setup.exe](https://bytamer.com/download/bytamerfx-terminal-setup.exe) |
+| Desktop Pro Terminal (Windows) | **v4.2.0** | [bytamerfx-terminal-setup.exe](https://bytamer.com/download/bytamerfx-terminal-setup.exe) |
 | Android App | **v3.0.1** | [bytamerfx.apk](https://bytamer.com/download/bytamerfx.apk) |
 
 <p align="center">
@@ -107,12 +107,13 @@ A high win rate by number of trades is only half the picture, so both are shown.
 
 ---
 
-## 🖥 Desktop Pro Terminal (Windows) — v4.1.0
+## 🖥 Desktop Pro Terminal (Windows) — v4.2.0
 
 - **Opens only with an active license**; license number, start and end dates at the bottom right, orange warning 3 days before expiry, checked every 5 minutes
 
 - Command screen: equity and balance curve, today since midnight, peak and deepest drawdown, success rings by trades and by money
 - **Risk pulse (4.1.0):** which way the open trades lean against the US dollar, how far each symbol alone would have to move against them to wipe the equity, and how close the FIFO-candidate trade is to its threshold compared with the symbol's vault
+- **Profit map (4.2.0):** closed trades by symbol × entry type for today, 7 or 30 days — each cell shows the net result and winners / losers, with the best and the worst cell marked
 - **WR page:** win rate by trades and by money, break-even win rate, average win vs average loss, profit factor, cumulative lines, day-by-day table
 - Symbol cards with the EA's live score and M5 / M15 / M30 direction; hover for the radar card, click for the chart
 - Analysis: daily P/L, day-and-hour heat map, results by symbol and entry type
