@@ -9,6 +9,12 @@ All notable changes to this project are documented in this file.
 V1 is a new engine written from the owner's trading rules in November 2026. Each change below
 was measured on live and demo account logs before it was released.
 
+## [Pro Terminal 4.3.0] - 2026-12-22 - Watch desk
+- New card left of the equity curve: M5 to H4 agreement with each open symbol, price distance to the
+  FIFO limit, the balance left if FIFO closes the trade, and whether the symbol's vault can pay for it.
+- Earlier terminal versions of the week: 4.1.0 risk pulse, 4.2.0 profit map by symbol and entry type.
+- The Expert Advisor is unchanged (V2.1.4). Screenshots in the README renewed on the demo account.
+
 ## [V2.1.4] - 2026-12-21 - Late-entry gate (BTCUSD, XAUUSD); no gold entries against H4
 - **Late-entry gate:** on BTCUSD and XAUUSD a main or trend-continuation trade no longer opens when
   price has already moved 1.5 M30 ATRs in the trade direction within the last two hours **and**

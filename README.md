@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://bytamer.com/forex"><img alt="EA" src="https://img.shields.io/badge/MT5%20EA-V2.1.4-f7b955?style=for-the-badge&logo=metafilter"></a>
-  <a href="https://bytamer.com/download/bytamerfx-terminal-setup.exe"><img alt="Windows" src="https://img.shields.io/badge/Pro%20Terminal-v4.2.0-e8590c?style=for-the-badge&logo=windows"></a>
+  <a href="https://bytamer.com/download/bytamerfx-terminal-setup.exe"><img alt="Windows" src="https://img.shields.io/badge/Pro%20Terminal-v4.3.0-e8590c?style=for-the-badge&logo=windows"></a>
   <a href="https://bytamer.com/download/bytamerfx.apk"><img alt="Android" src="https://img.shields.io/badge/Android%20App-v3.0.1-3ddc84?style=for-the-badge&logo=android"></a>
   <a href="https://bytamer.com/forex"><img alt="Web" src="https://img.shields.io/badge/Web-bytamer.com%2Fforex-0d1424?style=for-the-badge&logo=googlechrome"></a>
 </p>
@@ -42,12 +42,12 @@ account live.
 | Component | Current version | Download |
 |---|---|---|
 | MT5 Expert Advisor | **V2.1.4** | licensed — [bytamer.com/forex](https://bytamer.com/forex) |
-| Desktop Pro Terminal (Windows) | **v4.2.0** | [bytamerfx-terminal-setup.exe](https://bytamer.com/download/bytamerfx-terminal-setup.exe) |
+| Desktop Pro Terminal (Windows) | **v4.3.0** | [bytamerfx-terminal-setup.exe](https://bytamer.com/download/bytamerfx-terminal-setup.exe) |
 | Android App | **v3.0.1** | [bytamerfx.apk](https://bytamer.com/download/bytamerfx.apk) |
 
 <p align="center">
-  <img src="screenshots/v143-komuta.jpg" alt="BytamerFX Pro Terminal command screen" width="100%"><br>
-  <sub>Pro Terminal command screen (v3.0.6 screenshot, EA v1.4.3) — demo account, account details masked. One moment, not a forecast.</sub>
+  <img src="screenshots/v430-komuta.jpg" alt="BytamerFX Pro Terminal command screen with the Watch desk" width="100%"><br>
+  <sub>Pro Terminal command screen with the Watch desk (v4.3.0, EA V2.1.4) — demo account, 22 Dec 2026, open losses included, account details masked. One moment, not a forecast.</sub>
 </p>
 
 ---
@@ -107,11 +107,16 @@ A high win rate by number of trades is only half the picture, so both are shown.
 
 ---
 
-## 🖥 Desktop Pro Terminal (Windows) — v4.2.0
+## 🖥 Desktop Pro Terminal (Windows) — v4.3.0
 
 - **Opens only with an active license**; license number, start and end dates at the bottom right, orange warning 3 days before expiry, checked every 5 minutes
 
 - Command screen: equity and balance curve, today since midnight, peak and deepest drawdown, success rings by trades and by money
+- **Watch desk (4.3.0):** one card, left of the equity curve, for the open symbols, most urgent on top
+  - M5, M15, M30, H1 and H4 arrows: the arrow is where price is heading on that timeframe, the color says whether that helps the open trade (green = same direction, red = against)
+  - how much of the FIFO limit is used, how far price has to move to reach it, the balance left if FIFO closes the trade, and whether the symbol's vault can pay for it
+  - equity now, distance from today's peak, today's low and high
+  - it informs only: it opens and closes nothing, and a green arrow is not a promise
 - **Risk pulse (4.1.0):** which way the open trades lean against the US dollar, how far each symbol alone would have to move against them to wipe the equity, and how close the FIFO-candidate trade is to its threshold compared with the symbol's vault
 - **Profit map (4.2.0):** closed trades by symbol × entry type for today, 7 or 30 days — each cell shows the net result and winners / losers, with the best and the worst cell marked
 - **WR page:** win rate by trades and by money, break-even win rate, average win vs average loss, profit factor, cumulative lines, day-by-day table
@@ -120,8 +125,11 @@ A high win rate by number of trades is only half the picture, so both are shown.
 - Signal radar, economic calendar with high-impact news alert, EA journal; automatic updates
 
 <p align="center">
-  <img src="screenshots/v143-analiz.jpg" alt="Pro Terminal analysis" width="49%">
-  <img src="screenshots/v143-radar.jpg" alt="Pro Terminal signal radar" width="49%">
+  <img src="screenshots/v430-komuta-alt.jpg" alt="Pro Terminal open trades, risk pulse and profit map" width="49%">
+  <img src="screenshots/v430-analiz.jpg" alt="Pro Terminal analysis" width="49%"><br>
+  <img src="screenshots/v430-wr.jpg" alt="Pro Terminal win rate page" width="49%">
+  <img src="screenshots/v430-radar.jpg" alt="Pro Terminal signal radar" width="49%"><br>
+  <sub>v4.3.0, demo account, 22 Dec 2026. Analysis and WR show every closed trade from 14 to 22 Dec, losing days included, across all EA versions of the period. Past results are not a guarantee of future results.</sub>
 </p>
 
 ## 📱 Android App — v3.0.1
