@@ -100,8 +100,9 @@ A high win rate by number of trades is only half the picture, so both are shown.
 
 | Period | Closed trades | Win rate by trades | Win rate by money | Profit factor | Average win / loss |
 |---|---|---|---|---|---|
+| 8 Nov – 21 Dec 2026 (all) | 2,416 | 88 % | 50 % | 1.01 | $13.00 / $96.50 |
 | 8 Nov – 5 Dec 2026 | 1,794 | 89 % | 52 % | 1.09 | $11.70 / $88.80 |
-| 1 Dec – 5 Dec 2026 | 290 | 91 % | 62 % | 1.66 | $13.50 / $79.10 |
+| 6 Dec – 21 Dec 2026 | 622 | 85 % | 47 % | 0.87 | $16.90 / $112.80 |
 
 <sub>Demo account, MT5 history, every closed EA trade including manual and broker stop-out closes; all EA versions in each period. Not a forecast.</sub>
 
@@ -134,7 +135,11 @@ A high win rate by number of trades is only half the picture, so both are shown.
 
 ## 📱 Android App — v3.0.1
 
-<img src="screenshots/v143-android.jpg" width="220" align="right" style="margin-left:16px" alt="BytamerFX Android app" />
+<p align="center">
+  <img src="screenshots/v301-android.jpg" alt="BytamerFX Android app command screen" width="260">
+  <img src="screenshots/v301-android-wr.jpg" alt="BytamerFX Android app win rate section" width="260"><br>
+  <sub>v3.0.1, app screens with recorded demo-account data, 22 Dec 2026, account details masked. The 7-day period on the right won 89 % of its trades and still lost money.</sub>
+</p>
 
 - The same command screen with success rings by trades and by money, symbol cards with the H4 gate
 - WR section: win rate by trades and by money, break-even rate, average win and loss, profit factor
@@ -142,8 +147,6 @@ A high win rate by number of trades is only half the picture, so both are shown.
 - Market watch, charts, news and calendar
 - Biometric login and in-app updates
 - **Opens only with an active license**; license badge at the bottom right, orange warning 3 days before expiry
-
-<br clear="right" />
 
 ---
 
@@ -161,7 +164,9 @@ A high win rate by number of trades is only half the picture, so both are shown.
 
 ## Licensing and support
 
-The EA, the terminal and the app are proprietary. Licenses, access and support:
+The EA, the terminal and the app are proprietary. Information and sales: [t.me/ByTamer](https://t.me/ByTamer) · [info@bytamer.com](mailto:info@bytamer.com)
+
+Licenses, access and support:
 **[bytamer.com/forex](https://bytamer.com/forex)** · **[License Agreement](https://bytamer.com/terms)** · **[www.bytamer.com](https://www.bytamer.com)**
 
 <p align="center"><sub>© 2026 By T@MER — BytamerFX. All rights reserved.</sub></p>
